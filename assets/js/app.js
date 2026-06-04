@@ -27,6 +27,8 @@ async function khoiDong() {
 
     khoiTaoHieuUngCuon();
     khoiTaoDemNguoc(cfg);
+    khoiTaoMoThiep(cfg);
+    if (cfg.hieu_ung && cfg.hieu_ung.hoa_roi) taoHoaRoi();
     window.__cfg = cfg;
   } catch (err) {
     app.innerHTML = `<p style="padding:40px;text-align:center">Có lỗi khi tải thiệp. Vui lòng tải lại trang.</p>`;
@@ -85,5 +87,33 @@ function khoiTaoDemNguoc(cfg) {
   tick();
   setInterval(tick, 1000);
 }
+
+function khoiTaoMoThiep(cfg) {
+  const man = document.getElementById('man-mo-thiep');
+  const btn = document.getElementById('btn-mo-thiep');
+  if (!man || !btn) return;
+  btn.addEventListener('click', () => {
+    man.classList.add('an');
+    document.getElementById('bia')?.scrollIntoView({ behavior: 'smooth' });
+    batNhac(cfg);
+  });
+}
+
+function taoHoaRoi() {
+  const wrap = document.createElement('div');
+  wrap.className = 'hoa-roi';
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('span');
+    const left = (i * 7 + (i % 3) * 4) % 100;
+    s.style.left = left + 'vw';
+    s.style.animationDuration = (8 + (i % 5)) + 's';
+    s.style.animationDelay = -(i % 7) + 's';
+    s.style.transform = `scale(${0.6 + (i % 4) * 0.2})`;
+    wrap.appendChild(s);
+  }
+  document.body.appendChild(wrap);
+}
+
+function batNhac() {}
 
 khoiDong();
