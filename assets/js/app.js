@@ -29,6 +29,8 @@ async function khoiDong() {
     khoiTaoDemNguoc(cfg);
     khoiTaoMoThiep(cfg);
     khoiTaoLightbox(cfg);
+    khoiTaoNhac(cfg);
+    khoiTaoCopy();
     if (cfg.hieu_ung && cfg.hieu_ung.hoa_roi) taoHoaRoi();
     window.__cfg = cfg;
   } catch (err) {
@@ -152,6 +154,45 @@ function khoiTaoLightbox(cfg) {
   });
 }
 
-function batNhac() {}
+let _audio = null;
+function khoiTaoNhac(cfg) {
+  if (!cfg.nhac || !cfg.nhac.file) return;
+  _audio = new Audio('../assets/' + cfg.nhac.file);
+  _audio.loop = true;
+  const nut = document.getElementById('nut-nhac');
+  if (!nut) return;
+  nut.addEventListener('click', () => {
+    if (_audio.paused) {
+      _audio.play();
+      nut.dataset.trangThai = 'on';
+    } else {
+      _audio.pause();
+      nut.dataset.trangThai = 'off';
+    }
+  });
+}
+
+function batNhac(cfg) {
+  if (_audio && (!cfg || !cfg.nhac || cfg.nhac.tu_phat !== false)) {
+    _audio.play().then(() => {
+      const nut = document.getElementById('nut-nhac');
+      if (nut) nut.dataset.trangThai = 'on';
+    }).catch(() => {});
+  }
+}
+
+function khoiTaoCopy() {
+  document.querySelectorAll('.mc__copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent = 'Đã chép';
+      } catch {
+        btn.textContent = 'Lỗi';
+      }
+      setTimeout(() => (btn.textContent = 'Sao chép'), 1500);
+    });
+  });
+}
 
 khoiDong();
