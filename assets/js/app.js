@@ -1,5 +1,5 @@
 import { mergeConfig, getEventForCountdown } from './lib/config.js';
-import { getGuestName } from './lib/sanitize.js';
+import { getGuestName, escapeHtml as escapeHtmlBrowser } from './lib/sanitize.js';
 import { parseEventDate, countdownParts } from './lib/datetime.js';
 import { renderTatCa } from './render.js';
 
@@ -31,6 +31,8 @@ async function khoiDong() {
     khoiTaoLightbox(cfg);
     khoiTaoNhac(cfg);
     khoiTaoCopy();
+    khoiTaoForm(cfg);
+    taiLoiChuc(cfg);
     if (cfg.hieu_ung && cfg.hieu_ung.hoa_roi) taoHoaRoi();
     window.__cfg = cfg;
   } catch (err) {
@@ -193,6 +195,70 @@ function khoiTaoCopy() {
       setTimeout(() => (btn.textContent = 'Sao chép'), 1500);
     });
   });
+}
+
+async function guiApi(cfg, payload) {
+  if (!cfg.api_url) throw new Error('Chua cau hinh api_url');
+  const res = await fetch(cfg.api_url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload),
+  });
+  return res.json();
+}
+
+function ganForm(form, baoText, cfg, buildPayload, onOk) {
+  if (!form) return;
+  const bao = form.querySelector('[data-bao]');
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const fd = new FormData(form);
+    bao.className = 'form__bao';
+    bao.textContent = 'Đang gửi...';
+    try {
+      const r = await guiApi(cfg, buildPayload(fd));
+      if (r.ok) {
+        bao.className = 'form__bao ok';
+        bao.textContent = baoText;
+        form.reset();
+        if (onOk) onOk(fd);
+      } else {
+        throw new Error(r.error || 'loi');
+      }
+    } catch (e) {
+      bao.className = 'form__bao loi';
+      bao.textContent = 'Gửi không thành công, vui lòng thử lại.';
+      console.error(e);
+    }
+  });
+}
+
+function khoiTaoForm(cfg) {
+  ganForm(document.getElementById('form-rsvp'), 'Cảm ơn bạn đã xác nhận!', cfg, (fd) => ({
+    loai: 'rsvp',
+    ten: fd.get('ten'),
+    tham_du: fd.get('tham_du'),
+    so_nguoi: fd.get('so_nguoi'),
+    loi_nhan: fd.get('loi_nhan'),
+  }));
+  ganForm(document.getElementById('form-luubut'), 'Cảm ơn lời chúc của bạn!', cfg, (fd) => ({
+    loai: 'luubut',
+    ten: fd.get('ten'),
+    loi_chuc: fd.get('loi_chuc'),
+  }), () => setTimeout(() => taiLoiChuc(cfg), 1200));
+}
+
+async function taiLoiChuc(cfg) {
+  const ds = document.getElementById('ds-loi-chuc');
+  if (!ds || !cfg.api_url) return;
+  try {
+    const res = await fetch(cfg.api_url);
+    const data = await res.json();
+    if (!data.ok) return;
+    ds.innerHTML = (data.loi_chuc || []).map((x) =>
+      `<div class="loi-chuc"><p class="loi-chuc__ten">${escapeHtmlBrowser(x.ten)}</p>
+       <p class="loi-chuc__noi">${escapeHtmlBrowser(x.loi_chuc)}</p></div>`).join('');
+  } catch (e) {}
 }
 
 khoiDong();
