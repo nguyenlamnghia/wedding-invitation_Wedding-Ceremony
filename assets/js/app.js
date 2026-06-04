@@ -1,0 +1,89 @@
+import { mergeConfig, getEventForCountdown } from './lib/config.js';
+import { getGuestName } from './lib/sanitize.js';
+import { parseEventDate, countdownParts } from './lib/datetime.js';
+import { renderTatCa } from './render.js';
+
+const app = document.getElementById('app');
+const side = document.body.dataset.side;
+
+async function napYaml(path) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`Khong tai duoc ${path}`);
+  const text = await res.text();
+  return window.jsyaml.load(text);
+}
+
+async function khoiDong() {
+  try {
+    const [common, rieng] = await Promise.all([
+      napYaml('../config/common.yaml'),
+      napYaml(`../config/${side}.yaml`),
+    ]);
+    const cfg = mergeConfig(common, rieng);
+    apDungMau(cfg.mau);
+    const guest = getGuestName(window.location.search);
+    app.innerHTML = renderTatCa(cfg, guest);
+    app.setAttribute('aria-busy', 'false');
+
+    khoiTaoHieuUngCuon();
+    khoiTaoDemNguoc(cfg);
+    window.__cfg = cfg;
+  } catch (err) {
+    app.innerHTML = `<p style="padding:40px;text-align:center">Có lỗi khi tải thiệp. Vui lòng tải lại trang.</p>`;
+    console.error(err);
+  }
+}
+
+function apDungMau(mau) {
+  if (!mau) return;
+  const root = document.documentElement.style;
+  const map = {
+    nen_1:'--nen-1',
+    nen_2:'--nen-2',
+    nen_3:'--nen-3',
+    nhan:'--nhan',
+    nhan_dam:'--nhan-dam',
+    chu_than:'--chu-than',
+    chu_dam:'--chu-dam',
+    hong_canh_hoa:'--hong',
+  };
+  for (const [k, v] of Object.entries(map)) {
+    if (mau[k]) root.setProperty(v, mau[k]);
+  }
+}
+
+function khoiTaoHieuUngCuon() {
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    for (const en of entries) {
+      if (en.isIntersecting) {
+        en.target.classList.add('visible');
+        io.unobserve(en.target);
+      }
+    }
+  }, { threshold: 0.15 });
+  els.forEach((el) => io.observe(el));
+}
+
+function khoiTaoDemNguoc(cfg) {
+  const le = getEventForCountdown(cfg);
+  if (!le) return;
+  const target = parseEventDate(le.ngay, le.gio).getTime();
+  const box = document.getElementById('dong-ho');
+  if (!box) return;
+  const set = (k, v) => {
+    const el = box.querySelector(`[data-dn="${k}"]`);
+    if (el) el.textContent = String(v).padStart(2, '0');
+  };
+  const tick = () => {
+    const p = countdownParts(target, Date.now());
+    set('days', p.days);
+    set('hours', p.hours);
+    set('minutes', p.minutes);
+    set('seconds', p.seconds);
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+khoiDong();
