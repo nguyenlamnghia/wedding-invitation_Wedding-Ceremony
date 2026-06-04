@@ -28,6 +28,7 @@ async function khoiDong() {
     khoiTaoHieuUngCuon();
     khoiTaoDemNguoc(cfg);
     khoiTaoMoThiep(cfg);
+    khoiTaoLightbox(cfg);
     if (cfg.hieu_ung && cfg.hieu_ung.hoa_roi) taoHoaRoi();
     window.__cfg = cfg;
   } catch (err) {
@@ -112,6 +113,43 @@ function taoHoaRoi() {
     wrap.appendChild(s);
   }
   document.body.appendChild(wrap);
+}
+
+function khoiTaoLightbox(cfg) {
+  const anhs = cfg.album || [];
+  if (!anhs.length) return;
+  const lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.innerHTML = `
+    <button class="lightbox__dong" aria-label="Đóng">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" aria-label="Trước">‹</button>
+    <img alt="Ảnh cưới">
+    <button class="lightbox__nav lightbox__nav--next" aria-label="Sau">›</button>`;
+  document.body.appendChild(lb);
+  const img = lb.querySelector('img');
+  let idx = 0;
+  const show = (i) => {
+    idx = (i + anhs.length) % anhs.length;
+    img.src = '../assets/' + anhs[idx];
+  };
+  document.querySelectorAll('[data-album-index]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      show(Number(btn.dataset.albumIndex));
+      lb.classList.add('mo');
+    });
+  });
+  lb.querySelector('.lightbox__dong').addEventListener('click', () => lb.classList.remove('mo'));
+  lb.querySelector('.lightbox__nav--prev').addEventListener('click', () => show(idx - 1));
+  lb.querySelector('.lightbox__nav--next').addEventListener('click', () => show(idx + 1));
+  lb.addEventListener('click', (ev) => {
+    if (ev.target === lb) lb.classList.remove('mo');
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (!lb.classList.contains('mo')) return;
+    if (ev.key === 'Escape') lb.classList.remove('mo');
+    if (ev.key === 'ArrowLeft') show(idx - 1);
+    if (ev.key === 'ArrowRight') show(idx + 1);
+  });
 }
 
 function batNhac() {}

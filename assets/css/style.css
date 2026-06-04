@@ -109,3 +109,22 @@ img{max-width:100%;display:block}
   .nguoi__anh img{width:120px;height:120px}
   .nguoi__ten{font-size:1.6rem}
 }
+
+/* ====== ALBUM ====== */
+.album__luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:560px;margin:18px auto 0}
+@media (min-width:620px){ .album__luoi{grid-template-columns:repeat(3,1fr)} }
+.album__o{border:none;padding:0;cursor:pointer;background:none;overflow:hidden;border-radius:6px}
+.album__o img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .3s}
+.album__o:hover img{transform:scale(1.06)}
+
+/* ====== LIGHTBOX ====== */
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(40,20,25,.9);
+          display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.mo{display:flex}
+.lightbox img{max-width:92vw;max-height:86vh;border-radius:6px}
+.lightbox__dong{position:absolute;top:18px;right:22px;font-size:2rem;color:#fff;
+                background:none;border:none;cursor:pointer;line-height:1}
+.lightbox__nav{position:absolute;top:50%;transform:translateY(-50%);font-size:2.4rem;color:#fff;
+               background:none;border:none;cursor:pointer;padding:10px}
+.lightbox__nav--prev{left:8px}
+.lightbox__nav--next{right:8px}
