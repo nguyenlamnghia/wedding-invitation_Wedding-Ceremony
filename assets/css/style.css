@@ -85,3 +85,27 @@ img{max-width:100%;display:block}
 .hoa-roi span{position:absolute;top:-40px;width:22px;height:22px;background:no-repeat center/contain;
               background-image:url('../decor/canh-hoa.png');opacity:.85;animation:roi linear infinite}
 @keyframes roi{to{transform:translateY(105vh) rotate(360deg)}}
+
+/* ====== LOI NGO ====== */
+.loi-ngo__text{font-family:var(--f-tieu-de);font-style:italic;font-size:clamp(1.1rem,4.2vw,1.5rem);
+               max-width:30ch;margin:0 auto;color:var(--nhan)}
+
+/* ====== CAP DOI ====== */
+.cap-doi__grid{display:flex;align-items:flex-start;justify-content:center;gap:8px;flex-wrap:nowrap}
+.cap-doi__amp{font-family:var(--f-tieu-de);font-style:italic;color:var(--hong);
+              font-size:2rem;align-self:center}
+.nguoi{flex:1;max-width:240px}
+.nguoi__anh img{width:160px;height:160px;object-fit:cover;border-radius:50%;margin:0 auto;
+                border:3px solid var(--hong)}
+.nguoi__nhan{letter-spacing:2px;text-transform:uppercase;font-size:.72rem;color:var(--nhan);margin-top:12px}
+.nguoi__ten{font-family:var(--f-script);color:var(--nhan-dam);font-size:2rem;line-height:1.1}
+.nguoi__bm{font-size:.85rem;color:var(--chu-than)}
+
+/* ====== CHUYEN CHUNG MINH ====== */
+.chuyen__anh img{width:100%;max-width:420px;margin:14px auto;border-radius:8px;
+                 aspect-ratio:4/3;object-fit:cover}
+.chuyen__cau{max-width:34ch;margin:0 auto}
+@media (max-width:480px){
+  .nguoi__anh img{width:120px;height:120px}
+  .nguoi__ten{font-size:1.6rem}
+}
