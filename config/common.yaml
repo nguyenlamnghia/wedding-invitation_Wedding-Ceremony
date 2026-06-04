@@ -1,0 +1,72 @@
+# ============================================================
+#  THONG TIN DUNG CHUNG CHO CA 2 THIEP
+#  (Sua noi dung o duoi, giu nguyen cac ten truong nhu "chu_re:", "co_dau:")
+# ============================================================
+
+chu_re:
+  ten_day_du: "Thái Bá Thám"
+  ten_hien_thi: "Bá Thám"          # ten to o bia (chu thu phap)
+  bo: "Ông Thái Hồng Thanh"
+  me: "Bà Võ Thị Hương"
+  anh: "images/chu-re.jpg"
+
+co_dau:
+  ten_day_du: "Nguyễn Hoài Thanh"
+  ten_hien_thi: "Hoài Thanh"
+  bo: "Ông Nguyễn Lâm Trạch"
+  me: "Bà Lê Thị Thanh Thuỷ"
+  anh: "images/co-dau.jpg"
+
+# Loi ngo (1 cau mo dau, ban tu viet lai)
+loi_ngo: "Chúng tôi sắp về chung một nhà — trân trọng mời bạn đến chung vui."
+
+# Chuyen chung minh: 1 cau + 1 anh
+chuyen_chung_minh:
+  cau_noi: "Từ một lần gặp gỡ tình cờ, chúng mình đã chọn nhau cho cả chặng đường còn lại."
+  anh: "images/cau-chuyen.jpg"
+
+# Album anh cuoi (them bao nhieu tuy thich)
+album:
+  - "images/album-01.jpg"
+  - "images/album-02.jpg"
+  - "images/album-03.jpg"
+  - "images/album-04.jpg"
+
+# Mung cuoi (QR + so tai khoan)
+mung_cuoi:
+  - nguoi: "Chú rể"
+    ngan_hang: "Vietcombank"
+    so_tk: "0123456789"
+    chu_tk: "THAI BA THAM"
+    anh_qr: "images/qr-chu-re.png"
+  - nguoi: "Cô dâu"
+    ngan_hang: "Techcombank"
+    so_tk: "9876543210"
+    chu_tk: "NGUYEN HOAI THANH"
+    anh_qr: "images/qr-co-dau.png"
+
+# Nhac nen
+nhac:
+  file: "audio/nhac-nen.mp3"
+  tu_phat: true
+
+# Mau sac (doi tuy thich)
+mau:
+  nen_1: "#fff8f4"
+  nen_2: "#fdeee7"
+  nen_3: "#f8ddd2"
+  nhan: "#cf4257"
+  nhan_dam: "#bf3a4f"
+  chu_than: "#6a4a48"
+  chu_dam: "#4a3331"
+  hong_canh_hoa: "#f3b6c4"
+
+# Hieu ung
+hieu_ung:
+  hoa_roi: true                    # canh hoa dao roi o bia
+
+# URL Google Apps Script (dien sau khi deploy - xem README)
+api_url: ""
+
+# Loi cam on (footer)
+loi_cam_on: "Sự hiện diện của Quý vị là niềm vinh hạnh cho gia đình chúng tôi."

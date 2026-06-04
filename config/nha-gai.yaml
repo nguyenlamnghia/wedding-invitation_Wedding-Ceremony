@@ -1,0 +1,33 @@
+# ============================================================
+#  RIENG THIEP NHA GAI — noi bat LE VU QUY
+# ============================================================
+ben: "nha-gai"
+ten_dung_truoc: "co_dau"           # nha gai: ten co dau dung truoc
+loi_moi_man_mo: "Trân trọng kính mời"
+
+# LE CHINH = Le Vu Quy (duoc lam noi bat)
+le_chinh:
+  ten_le: "Lễ Vu Quy"
+  thu: "Thứ Bảy"
+  ngay: "2026-07-04"
+  gio: "10:30"
+  am_lich: "Tức ngày 20 tháng 05 năm Bính Ngọ"
+  dia_diem: "Trung tâm sự kiện Ngân Trình 2"
+  dia_chi: "Cầu Đòn, Xóm Quy Chính, Xã Vạn An, Nghệ An"
+  google_map_embed: "https://www.google.com/maps?q=Ngan+Trinh+2+Van+An+Nghe+An&output=embed"
+  google_map_chi_duong: "https://www.google.com/maps/search/?api=1&query=Ngan+Trinh+2+Van+An+Nghe+An"
+
+dem_nguoc_toi: "le_chinh"          # dem nguoc toi Le Vu Quy
+
+# LE PHU = Le Thanh Hon (card phu "chung vui")
+le_phu:
+  hien_thi: true
+  ten_le: "Lễ Thành Hôn"
+  thu: "Chủ Nhật"
+  ngay: "2026-07-05"
+  gio: "11:15"
+  am_lich: "Tức ngày 21 tháng 05 năm Bính Ngọ"
+  dia_diem: "Khách sạn Giao Tế — Diamond Palace"
+  dia_chi: "Số 9, Hồ Tùng Mậu, Phường Thành Vinh, Nghệ An"
+  google_map_embed: "https://www.google.com/maps?q=Diamond+Palace+Ho+Tung+Mau+Nghe+An&output=embed"
+  google_map_chi_duong: "https://www.google.com/maps/search/?api=1&query=Diamond+Palace+Ho+Tung+Mau+Nghe+An"
