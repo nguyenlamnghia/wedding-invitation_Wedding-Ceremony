@@ -1,0 +1,10 @@
+{
+  "name": "thiep-cuoi-online",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Thiep cuoi online - nha trai & nha gai",
+  "scripts": {
+    "test": "node --test"
+  }
+}
