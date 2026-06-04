@@ -1,0 +1,61 @@
+/* ============ RESET & BIEN ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --nen-1:#fff8f4; --nen-2:#fdeee7; --nen-3:#f8ddd2;
+  --nhan:#cf4257; --nhan-dam:#bf3a4f;
+  --chu-than:#6a4a48; --chu-dam:#4a3331;
+  --hong:#f3b6c4;
+  --cot:680px;                       /* be rong cot noi dung tren may tinh */
+  --f-script:'Pinyon Script',cursive;
+  --f-tieu-de:'Playfair Display',serif;
+  --f-ngay:'Prata',serif;
+  --f-than:'Be Vietnam Pro',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-than);font-weight:400;color:var(--chu-than);
+     background:var(--nen-2);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+
+/* ============ KHUNG NOI DUNG (cot giua + le hoa dao) ============ */
+#app{max-width:var(--cot);margin:0 auto;background:linear-gradient(180deg,var(--nen-1),var(--nen-2));
+     min-height:100vh;position:relative;overflow:hidden;
+     box-shadow:0 0 60px rgba(120,40,50,.12)}
+@media (min-width:760px){
+  body{background:
+    linear-gradient(180deg,var(--nen-2),var(--nen-3)) fixed;}
+}
+
+.section{padding:56px 26px;position:relative;text-align:center}
+.section--full{padding:0}                 /* dung cho bia / dai full-bleed */
+
+/* ============ TYPO DUNG CHUNG ============ */
+.kicker{font-weight:300;letter-spacing:5px;font-size:.72rem;text-transform:uppercase;
+        color:var(--nhan);opacity:.85}
+.ten-script{font-family:var(--f-script);color:var(--nhan-dam);
+            font-size:clamp(3rem,12vw,5rem);line-height:.95}
+.tieu-de{font-family:var(--f-tieu-de);font-style:italic;color:var(--nhan);
+         font-size:clamp(1.4rem,5vw,2rem)}
+.ngay-lon{font-family:var(--f-ngay);font-size:clamp(1.8rem,7vw,2.6rem);color:var(--chu-dam)}
+.am-lich{font-style:italic;font-weight:300;color:var(--chu-than);opacity:.8;font-size:.9rem}
+
+/* ============ KHUNG VIEN A DONG (goc) ============ */
+.vien{position:relative}
+.vien::before,.vien::after{content:"";position:absolute;width:34px;height:34px;
+  border:2px solid var(--nhan);opacity:.7}
+.vien::before{top:14px;left:14px;border-right:none;border-bottom:none}
+.vien::after{bottom:14px;right:14px;border-left:none;border-top:none}
+
+/* ============ NUT ============ */
+.btn{display:inline-block;cursor:pointer;border:none;font-family:var(--f-than);
+     background:var(--nhan);color:#fff;padding:12px 28px;border-radius:30px;
+     font-size:.95rem;letter-spacing:.5px;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--nhan-dam);transform:translateY(-2px)}
+.btn--vien{background:transparent;color:var(--nhan);border:1.5px solid var(--nhan)}
+
+/* ============ HIEU UNG HIEN KHI CUON ============ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
