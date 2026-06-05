@@ -3,19 +3,21 @@
 #  (Sua noi dung o duoi, giu nguyen cac ten truong nhu "chu_re:", "co_dau:")
 # ============================================================
 
+bia_anh: "<BIA_FILE_ID>"             # anh nen bia (khuyen nghi anh ngang >= 1600px)
+
 chu_re:
   ten_day_du: "Thái Bá Thám"
   ten_hien_thi: "Bá Thám"          # ten to o bia (chu thu phap)
   bo: "Ông Thái Hồng Thanh"
   me: "Bà Võ Thị Hương"
-  anh: "images/chu-re.jpg"
+  anh: "<CHU_RE_FILE_ID>"
 
 co_dau:
   ten_day_du: "Nguyễn Hoài Thanh"
   ten_hien_thi: "Hoài Thanh"
   bo: "Ông Nguyễn Lâm Trạch"
   me: "Bà Lê Thị Thanh Thuỷ"
-  anh: "images/co-dau.jpg"
+  anh: "<CO_DAU_FILE_ID>"
 
 # Loi ngo (1 cau mo dau, ban tu viet lai)
 loi_ngo: "Chúng tôi sắp về chung một nhà — trân trọng mời bạn đến chung vui."
@@ -23,14 +25,20 @@ loi_ngo: "Chúng tôi sắp về chung một nhà — trân trọng mời bạn 
 # Chuyen chung minh: 1 cau + 1 anh
 chuyen_chung_minh:
   cau_noi: "Từ một lần gặp gỡ tình cờ, chúng mình đã chọn nhau cho cả chặng đường còn lại."
-  anh: "images/cau-chuyen.jpg"
+  anh: "<CHUYEN_FILE_ID>"
 
 # Album anh cuoi (them bao nhieu tuy thich)
 album:
-  - "images/album-01.jpg"
-  - "images/album-02.jpg"
-  - "images/album-03.jpg"
-  - "images/album-04.jpg"
+  - "<ALBUM_01_FILE_ID>"
+  - "<ALBUM_02_FILE_ID>"
+  - "<ALBUM_03_FILE_ID>"
+  - "<ALBUM_04_FILE_ID>"
+  - "<ALBUM_05_FILE_ID>"
+  - "<ALBUM_06_FILE_ID>"
+  - "<ALBUM_07_FILE_ID>"
+  - "<ALBUM_08_FILE_ID>"
+  - "<ALBUM_09_FILE_ID>"
+  - "<ALBUM_10_FILE_ID>"
 
 # Mung cuoi (QR + so tai khoan)
 mung_cuoi:
