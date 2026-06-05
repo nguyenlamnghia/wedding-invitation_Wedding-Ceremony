@@ -73,7 +73,6 @@ img{max-width:100%;display:block}
 
 /* ====== BIA ====== */
 .bia{min-height:100vh;display:flex;align-items:center;justify-content:center;
-     background-image:linear-gradient(rgba(255,248,244,.55),rgba(248,221,210,.55)),url('../images/bia.jpg');
      background-size:cover;background-position:center}
 .bia__overlay{max-width:460px;padding:60px 30px;text-align:center}
 .bia__le{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0}
