@@ -2,6 +2,7 @@ import { mergeConfig, getEventForCountdown } from './lib/config.js';
 import { getGuestName, escapeHtml as escapeHtmlBrowser } from './lib/sanitize.js';
 import { parseEventDate, countdownParts } from './lib/datetime.js';
 import { renderTatCa } from './render.js';
+import { driveUrl } from './lib/drive.js';
 
 const app = document.getElementById('app');
 const side = document.body.dataset.side;
@@ -134,7 +135,7 @@ function khoiTaoLightbox(cfg) {
   let idx = 0;
   const show = (i) => {
     idx = (i + anhs.length) % anhs.length;
-    img.src = '../assets/' + anhs[idx];
+    img.src = driveUrl(anhs[idx], 2000);
   };
   document.querySelectorAll('[data-album-index]').forEach((btn) => {
     btn.addEventListener('click', () => {
