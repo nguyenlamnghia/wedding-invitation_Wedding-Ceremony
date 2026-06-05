@@ -3,21 +3,21 @@
 #  (Sua noi dung o duoi, giu nguyen cac ten truong nhu "chu_re:", "co_dau:")
 # ============================================================
 
-bia_anh: "<BIA_FILE_ID>"             # anh nen bia (khuyen nghi anh ngang >= 1600px)
+bia_anh: "144uo0PuNuU7a0U_N26TmqOVJ0Je75d6F"             # anh nen bia (khuyen nghi anh ngang >= 1600px)
 
 chu_re:
   ten_day_du: "Thái Bá Thám"
   ten_hien_thi: "Bá Thám"          # ten to o bia (chu thu phap)
   bo: "Ông Thái Hồng Thanh"
   me: "Bà Võ Thị Hương"
-  anh: "<CHU_RE_FILE_ID>"
+  anh: "1r8PM5zphLTlgYQh--iG-JOgxVIqiG4FL"
 
 co_dau:
   ten_day_du: "Nguyễn Hoài Thanh"
   ten_hien_thi: "Hoài Thanh"
   bo: "Ông Nguyễn Lâm Trạch"
   me: "Bà Lê Thị Thanh Thuỷ"
-  anh: "<CO_DAU_FILE_ID>"
+  anh: "1Z6E1KMOWPCc0hcvRGj_R3SwZBbFpWsbf"
 
 # Loi ngo (1 cau mo dau, ban tu viet lai)
 loi_ngo: "Chúng tôi sắp về chung một nhà — trân trọng mời bạn đến chung vui."
@@ -25,20 +25,22 @@ loi_ngo: "Chúng tôi sắp về chung một nhà — trân trọng mời bạn 
 # Chuyen chung minh: 1 cau + 1 anh
 chuyen_chung_minh:
   cau_noi: "Từ một lần gặp gỡ tình cờ, chúng mình đã chọn nhau cho cả chặng đường còn lại."
-  anh: "<CHUYEN_FILE_ID>"
+  anh: "1tlloWhJqE_2bvrxzw4K038yzpDBpYzhL"
 
 # Album anh cuoi (them bao nhieu tuy thich)
 album:
-  - "<ALBUM_01_FILE_ID>"
-  - "<ALBUM_02_FILE_ID>"
-  - "<ALBUM_03_FILE_ID>"
-  - "<ALBUM_04_FILE_ID>"
-  - "<ALBUM_05_FILE_ID>"
-  - "<ALBUM_06_FILE_ID>"
-  - "<ALBUM_07_FILE_ID>"
-  - "<ALBUM_08_FILE_ID>"
-  - "<ALBUM_09_FILE_ID>"
-  - "<ALBUM_10_FILE_ID>"
+  - "10T-2PMAqM5zhtojgpz12UCy08SHdPAft"
+  - "1pjQkcXkiGm0XbaCR-BitFclfbGqC8VQw"
+  - "1gRoa-QuqKMKk-bbzAHz9G8FS8ixMCNJp"
+  - "13pqI6BF0UXNY0b56cVrr8hGyafTDnQ49"
+  - "1WoxytbNzCQOejliCqljyeRmaHnmrFTTv"
+  - "186JFLMXgOvPInI0VLk4q7IUeEy7xYabc"
+  - "1ni6Brf9IQLpfawQZpVH9Zbc7GAN7jwJL"
+  - "16fS0idwgH3mSrb9tt4JR2do3PEZ1tNG-"
+  - "1sHjVzPGHCgwm-OyqJG9eudXY1wwcCKjS"
+  - "1EVxBOE2qiouckONH42oxChsf66t8ke5k"
+  - "1BwS7Lrougf8UYbrv9Myqsn2O1mijL1dq"
+  - "1nFOsrdwTAvkeLa4H1AFGiUQH3zRsuywr"
 
 # Mung cuoi (QR + so tai khoan)
 mung_cuoi:
