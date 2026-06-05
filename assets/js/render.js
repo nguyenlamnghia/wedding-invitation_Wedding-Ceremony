@@ -1,5 +1,6 @@
 import { escapeHtml } from './lib/sanitize.js';
 import { formatNgayVN } from './lib/datetime.js';
+import { driveUrl } from './lib/drive.js';
 
 const e = escapeHtml;
 
@@ -31,7 +32,8 @@ function sectionBia(cfg) {
   const [a, b] = nguoiTheoThuTu(cfg);
   const le = cfg.le_chinh;
   return `
-  <section id="bia" class="section section--full bia reveal">
+  <section id="bia" class="section section--full bia reveal"
+    style="background-image:linear-gradient(rgba(255,248,244,.55),rgba(248,221,210,.55)),url('${driveUrl(cfg.bia_anh, 1600)}')">
     <div class="bia__overlay vien">
       <p class="kicker">Save the date</p>
       <div class="bia__le"><span class="ln"></span><span class="tieu-de">${e(le.ten_le)}</span><span class="ln"></span></div>
@@ -56,7 +58,7 @@ function sectionLoiNgo(cfg) {
 function khoiNguoi(p, nhan) {
   return `
     <div class="nguoi">
-      <div class="nguoi__anh"><img src="../assets/${e(p.anh)}" alt="${e(p.ten_hien_thi)}" loading="lazy"></div>
+      <div class="nguoi__anh"><img src="${driveUrl(p.anh, 400)}" alt="${e(p.ten_hien_thi)}" loading="lazy"></div>
       <p class="nguoi__nhan">${e(nhan)}</p>
       <h3 class="nguoi__ten">${e(p.ten_hien_thi)}</h3>
       <p class="nguoi__bm">${e(p.bo)}</p>
@@ -80,7 +82,7 @@ function sectionChuyen(cfg) {
   return `
   <section id="chuyen-chung-minh" class="section chuyen reveal">
     <p class="kicker">Chuyện chúng mình</p>
-    <div class="chuyen__anh"><img src="../assets/${e(c.anh)}" alt="Chuyện chúng mình" loading="lazy"></div>
+    <div class="chuyen__anh"><img src="${driveUrl(c.anh, 400)}" alt="Chuyện chúng mình" loading="lazy"></div>
     <p class="chuyen__cau tieu-de">${e(c.cau_noi)}</p>
   </section>`;
 }
@@ -90,7 +92,7 @@ function sectionAlbum(cfg) {
   if (!list.length) return '';
   const items = list.map((src, i) =>
     `<button class="album__o" data-album-index="${i}" type="button">
-       <img src="../assets/${e(src)}" alt="Ảnh cưới ${i + 1}" loading="lazy">
+       <img src="${driveUrl(src, 400)}" alt="Ảnh cưới ${i + 1}" loading="lazy">
      </button>`).join('');
   return `
   <section id="album" class="section album reveal">
