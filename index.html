@@ -3,19 +3,85 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Thiệp cưới Hoài Thanh & Bá Thám</title>
+  <title>Tạo link mời · Hoài Thanh & Bá Thám</title>
   <style>
-    body{font-family:system-ui,sans-serif;background:#fdeee7;color:#6a4a48;
-         display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;
-         min-height:100vh;margin:0;text-align:center;padding:24px}
-    h1{font-weight:500}
-    a{display:block;padding:14px 30px;background:#cf4257;color:#fff;border-radius:30px;
-      text-decoration:none;min-width:220px}
+    :root{--nen:#fdeee7;--nhan:#cf4257;--nhan-dam:#bf3a4f;--chu:#6a4a48}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,sans-serif;background:var(--nen);color:var(--chu);
+         margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{background:#fff8f4;border-radius:20px;padding:28px 24px;max-width:420px;width:100%;
+          box-shadow:0 10px 30px rgba(207,66,87,.12);text-align:center}
+    h1{font-weight:500;margin:0 0 20px;font-size:24px}
+    label{display:block;text-align:left;font-size:14px;margin:0 0 6px}
+    input[type=text],.link-box{width:100%;padding:12px 14px;border:1px solid #e7c6bd;border-radius:12px;
+          font-size:15px;background:#fff;color:var(--chu)}
+    .ben{display:flex;gap:10px;margin:16px 0}
+    .ben button{flex:1;padding:12px;border:1px solid var(--nhan);border-radius:12px;background:#fff;
+          color:var(--nhan);font-size:15px;cursor:pointer}
+    .ben button[aria-pressed="true"]{background:var(--nhan);color:#fff}
+    .ket-qua{margin-top:18px;text-align:left}
+    .ket-qua[hidden]{display:none}
+    .link-box{margin-bottom:10px;word-break:break-all}
+    .hanh-dong{display:flex;gap:10px}
+    .hanh-dong a,.hanh-dong button{flex:1;padding:12px;border-radius:12px;font-size:15px;
+          text-decoration:none;text-align:center;cursor:pointer;border:none}
+    .btn-copy{background:var(--nhan);color:#fff}
+    .btn-open{background:#fff;color:var(--nhan);border:1px solid var(--nhan)}
   </style>
 </head>
 <body>
-  <h1>Thiệp cưới</h1>
-  <a href="nha-trai/">Thiệp nhà trai</a>
-  <a href="nha-gai/">Thiệp nhà gái</a>
+  <main class="card">
+    <h1>Tạo link mời</h1>
+    <label for="ten">Tên người nhận (không bắt buộc)</label>
+    <input type="text" id="ten" placeholder="Anh Tuấn / Gia đình Bác Hùng" autocomplete="off" />
+    <div class="ben">
+      <button type="button" data-side="nha-trai" aria-pressed="false">Nhà trai</button>
+      <button type="button" data-side="nha-gai" aria-pressed="false">Nhà gái</button>
+    </div>
+    <div class="ket-qua" id="ket-qua" hidden>
+      <input type="text" class="link-box" id="link-box" readonly />
+      <div class="hanh-dong">
+        <button type="button" class="btn-copy" id="btn-copy">Sao chép link</button>
+        <a class="btn-open" id="btn-open" target="_blank" rel="noopener">Mở thử</a>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { buildInviteLink } from './assets/js/lib/invite-link.js';
+    const tenEl = document.getElementById('ten');
+    const ketQua = document.getElementById('ket-qua');
+    const linkBox = document.getElementById('link-box');
+    const btnCopy = document.getElementById('btn-copy');
+    const btnOpen = document.getElementById('btn-open');
+    let side = null;
+
+    function capNhat() {
+      if (!side) { ketQua.hidden = true; return; }
+      const rel = buildInviteLink(tenEl.value, side);
+      linkBox.value = new URL(rel, window.location.href).href;
+      btnOpen.href = rel;
+      ketQua.hidden = false;
+    }
+
+    document.querySelectorAll('.ben button').forEach((b) => {
+      b.addEventListener('click', () => {
+        side = b.dataset.side;
+        document.querySelectorAll('.ben button').forEach((x) =>
+          x.setAttribute('aria-pressed', String(x === b)));
+        capNhat();
+      });
+    });
+    tenEl.addEventListener('input', capNhat);
+
+    btnCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(linkBox.value);
+        btnCopy.textContent = 'Đã chép';
+      } catch {
+        btnCopy.textContent = 'Lỗi';
+      }
+      setTimeout(() => (btnCopy.textContent = 'Sao chép link'), 1500);
+    });
+  </script>
 </body>
 </html>
